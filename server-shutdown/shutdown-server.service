@@ -1,0 +1,12 @@
+[Unit]
+Description=Shutdown HTTP server on port 8007
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/shutdown-server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
